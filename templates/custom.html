@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}— Custom Order{% endblock %}
+{% block extra_head %}
+<style>
+  .custom-wrap { max-width:640px; margin:2.5rem auto; padding:0 1.5rem; }
+  .custom-card { background:#fff; border:1px solid #e0d4dc; border-radius:14px; padding:2rem; }
+  .banner { background:linear-gradient(135deg,#fbeaf0,#e8a0d0); border-radius:10px; padding:1.25rem; text-align:center; margin-bottom:1.5rem; }
+  .banner h2 { color:#4a1f44; font-size:1.25rem; font-weight:700; }
+  .banner p { color:#7c3f6e; font-size:14px; margin-top:4px; }
+  .form-group { margin-bottom:14px; }
+  .form-group label { font-size:13px; font-weight:600; color:#666; display:block; margin-bottom:5px; }
+  .form-group input, .form-group select, .form-group textarea { width:100%; border:1px solid #e0d4dc; border-radius:8px; padding:9px 12px; font-size:14px; color:#2a2a2a; background:#fdf8fc; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline:none; border-color:#c47bb5; background:#fff; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .section-label { font-size:16px; font-weight:700; color:#4a1f44; margin:1.5rem 0 .75rem; border-bottom:2px solid #e8a0d0; padding-bottom:6px; }
+  .submit-btn { width:100%; background:#7c3f6e; color:#fff; border:none; border-radius:24px; padding:14px; font-size:16px; font-weight:700; cursor:pointer; margin-top:1rem; }
+  .submit-btn:hover { background:#5e2f53; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="custom-wrap">
+  <h1 style="font-size:1.75rem;font-weight:700;margin-bottom:1.5rem;">✨ Request a Custom Piece</h1>
+  <div class="custom-card">
+    <div class="banner">
+      <h2>Tell us your vision 🌸</h2>
+      <p>We'll review your request and respond with a quote within 24 hours.</p>
+    </div>
+    <form method="POST" action="/custom">
+      <div class="section-label">Your details</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full name *</label>
+          <input type="text" name="customer_name" placeholder="Amina Osei" required/>
+        </div>
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" name="email" placeholder="you@example.com" required/>
+        </div>
+      </div>
+
+      <div class="section-label">Your request</div>
+      <div class="form-group">
+        <label>Type of item *</label>
+        <select name="item_type" required>
+          <option value="">Choose a category...</option>
+          <option>Amigurumi (stuffed toy)</option>
+          <option>Tote / Bag</option>
+          <option>Cardigan / Vest</option>
+          <option>Hat / Beanie</option>
+          <option>Home Décor</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Preferred colour(s)</label>
+          <input type="text" name="colors" placeholder="e.g. sage green, cream"/>
+        </div>
+        <div class="form-group">
+          <label>Budget (approx.)</label>
+          <select name="budget">
+            <option>$10 – $25</option>
+            <option>$25 – $50</option>
+            <option>$50 – $100</option>
+            <option>$100+</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Describe your idea *</label>
+        <textarea name="description" rows="4" placeholder="E.g. A small octopus amigurumi in pink and white, about 10cm, for a baby gift..." required></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Deadline (if any)</label>
+          <input type="date" name="deadline"/>
+        </div>
+        <div class="form-group">
+          <label>Delivery address</label>
+          <input type="text" name="address" placeholder="123 Yarn St, Nairobi"/>
+        </div>
+      </div>
+      <button type="submit" class="submit-btn">🧶 Send Custom Request</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

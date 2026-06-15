@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}— Orders{% endblock %}
+{% block extra_head %}
+<style>
+  .orders-header { background:linear-gradient(135deg,#7c3f6e,#c47bb5); padding:2rem; text-align:center; }
+  .orders-header h1 { color:#fff; font-size:1.75rem; font-weight:700; }
+  .orders-table { width:100%; border-collapse:collapse; background:#fff; border-radius:12px; overflow:hidden; border:1px solid #e0d4dc; }
+  .orders-table th { background:#7c3f6e; color:#fff; padding:12px 16px; text-align:left; font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:.4px; }
+  .orders-table td { padding:12px 16px; border-bottom:1px solid #f0e4ec; font-size:14px; }
+  .orders-table tr:last-child td { border-bottom:none; }
+  .orders-table tr:hover td { background:#fdf8fc; }
+  .status-pill { display:inline-block; border-radius:20px; padding:3px 12px; font-size:12px; font-weight:600; }
+  .s-received { background:#fbeaf0; color:#7c3f6e; }
+  .s-quote_requested { background:#e8f0fe; color:#1a4fa0; }
+  .s-making { background:#faeeda; color:#633806; }
+  .s-ready { background:#eaf3de; color:#173404; }
+  .s-shipped { background:#e6f1fb; color:#042C53; }
+  .empty-state { text-align:center; padding:3rem; color:#888; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="orders-header">
+  <h1>📋 All Orders</h1>
+</div>
+<div class="container">
+  {% set order_list = orders | list %}
+  {% if order_list %}
+  <table class="orders-table">
+    <thead>
+      <tr>
+        <th>Order ID</th>
+        <th>Item</th>
+        <th>Customer</th>
+        <th>Total</th>
+        <th>Date</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for o in order_list %}
+      <tr>
+        <td><strong style="color:#7c3f6e;">#{{ o.id }}</strong></td>
+        <td>{{ o.product_emoji }} {{ o.product_name }}</td>
+        <td>{{ o.customer_name }}</td>
+        <td>${{ o.total }}</td>
+        <td style="color:#888;">{{ o.created_at }}</td>
+        <td><span class="status-pill s-{{ o.status }}">{{ o.status.replace('_',' ').title() }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <div style="font-size:48px;margin-bottom:1rem;">🧶</div>
+    <h2>No orders yet!</h2>
+    <p style="margin-top:.5rem;">When customers place orders, they'll appear here.</p>
+    <a href="/shop" class="btn btn-primary" style="margin-top:1.5rem;display:inline-block;">Go to Shop</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
